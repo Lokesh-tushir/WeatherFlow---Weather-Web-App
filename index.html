@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WeatherFlow - Weather App</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header Section -->
+        <header class="header">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-cloud-sun"></i>
+                    <div class="logo-text">
+                        <span class="app-name">WeatherFlow</span>
+                        <span class="creator-badge">by Lokesh Tushir</span>
+                    </div>
+                </div>
+                <div class="header-controls">
+                    <button class="theme-toggle" id="themeToggle" title="Toggle Dark Mode">
+                        <i class="fas fa-moon"></i>
+                    </button>
+                    <button class="search-btn" id="searchBtn" title="Search Location">
+                        <i class="fas fa-search"></i>
+                    </button>
+                    <button class="location-btn" id="locationBtn" title="Use Current Location">
+                        <i class="fas fa-location-dot"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Search Bar -->
+            <div class="search-container" id="searchContainer">
+                <input type="text" id="searchInput" placeholder="Search city name..." class="search-input">
+                <div class="search-results" id="searchResults"></div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Loading State -->
+            <div class="loading-state" id="loadingState">
+                <div class="spinner"></div>
+                <p>Loading weather data...</p>
+            </div>
+
+            <!-- Error State -->
+            <div class="error-state" id="errorState">
+                <i class="fas fa-exclamation-circle"></i>
+                <p id="errorMessage"></p>
+                <button id="retryBtn" class="retry-btn">Retry</button>
+            </div>
+
+            <!-- Content Container -->
+            <div class="content-wrapper" id="contentWrapper" style="display: none;">
+                <!-- Current Weather Section -->
+                <section class="current-weather">
+                    <div class="weather-main">
+                        <div class="location-info">
+                            <h1 id="cityName"></h1>
+                            <p id="weatherDate"></p>
+                        </div>
+                        <div class="temperature-display">
+                            <div class="temp-main">
+                                <span id="currentTemp" class="temp-value">--</span>
+                                <span class="temp-unit">°C</span>
+                            </div>
+                            <div class="weather-icon">
+                                <img id="weatherIcon" src="" alt="weather icon">
+                            </div>
+                        </div>
+                        <div class="weather-description">
+                            <p id="weatherDesc"></p>
+                            <p id="feelsLike"></p>
+                        </div>
+                    </div>
+
+                    <!-- Quick Stats -->
+                    <div class="quick-stats">
+                        <div class="stat-item">
+                            <i class="fas fa-droplet"></i>
+                            <div class="stat-info">
+                                <span class="stat-label">Humidity</span>
+                                <span id="humidity" class="stat-value">--%</span>
+                            </div>
+                        </div>
+                        <div class="stat-item">
+                            <i class="fas fa-wind"></i>
+                            <div class="stat-info">
+                                <span class="stat-label">Wind Speed</span>
+                                <span id="windSpeed" class="stat-value">-- km/h</span>
+                            </div>
+                        </div>
+                        <div class="stat-item">
+                            <i class="fas fa-eye"></i>
+                            <div class="stat-info">
+                                <span class="stat-label">Visibility</span>
+                                <span id="visibility" class="stat-value">-- km</span>
+                            </div>
+                        </div>
+                        <div class="stat-item">
+                            <i class="fas fa-gauge"></i>
+                            <div class="stat-info">
+                                <span class="stat-label">Pressure</span>
+                                <span id="pressure" class="stat-value">-- mb</span>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Additional Details Section -->
+                <section class="additional-details">
+                    <div class="detail-card">
+                        <div class="detail-header">
+                            <i class="fas fa-sun"></i>
+                            <h3>Sun Times</h3>
+                        </div>
+                        <div class="detail-content">
+                            <div class="sun-time">
+                                <span class="label">Sunrise</span>
+                                <span id="sunrise" class="value">--:--</span>
+                            </div>
+                            <div class="divider"></div>
+                            <div class="sun-time">
+                                <span class="label">Sunset</span>
+                                <span id="sunset" class="value">--:--</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="detail-card">
+                        <div class="detail-header">
+                            <i class="fas fa-shield"></i>
+                            <h3>UV Index</h3>
+                        </div>
+                        <div class="detail-content">
+                            <div class="uv-display">
+                                <div class="uv-value" id="uvIndex">-</div>
+                                <div class="uv-bar">
+                                    <div class="uv-fill" id="uvBar"></div>
+                                </div>
+                                <p id="uvLevel" class="uv-level">--</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="detail-card">
+                        <div class="detail-header">
+                            <i class="fas fa-wind"></i>
+                            <h3>Wind Details</h3>
+                        </div>
+                        <div class="detail-content">
+                            <div class="wind-display">
+                                <div class="wind-direction" id="windCompass">
+                                    <div class="wind-arrow" id="windArrow"></div>
+                                </div>
+                                <div class="wind-info">
+                                    <div>Direction: <span id="windDir">--</span></div>
+                                    <div>Gust: <span id="windGust">-- km/h</span></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Hourly Forecast -->
+                <section class="forecast-section">
+                    <h2>Hourly Forecast</h2>
+                    <div class="hourly-forecast" id="hourlyForecast">
+                        <!-- Populated by JS -->
+                    </div>
+                </section>
+
+                <!-- Daily Forecast -->
+                <section class="forecast-section">
+                    <h2>7-Day Forecast</h2>
+                    <div class="daily-forecast" id="dailyForecast">
+                        <!-- Populated by JS -->
+                    </div>
+                </section>
+
+                <!-- Saved Cities -->
+                <section class="saved-cities-section">
+                    <h2>Saved Cities</h2>
+                    <div class="saved-cities" id="savedCities">
+                        <!-- Populated by JS -->
+                    </div>
+                    <button class="add-city-btn" id="addCityBtn">
+                        <i class="fas fa-plus"></i> Add City
+                    </button>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <!-- Footer / Signature -->
+    <footer class="app-footer">
+        <div class="footer-content">
+            <div class="footer-left">Built with ☀️ by <strong>Lokesh Tushir</strong></div>
+            <div class="footer-right">© 2025 Lokesh Tushir</div>
+        </div>
+    </footer>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
